@@ -1,0 +1,9 @@
+# DuckDB databases are rebuilt from the SQL scripts
+*.duckdb
+*.duckdb.wal
+# Power BI local caches
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+# OS / editor
+Thumbs.db
+.DS_Store

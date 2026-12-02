@@ -1,0 +1,7 @@
+check_name,failures
+Percentages outside 0-100%,2
+Negative complaint volumes,0
+% within 3 days + % 3d-8w above 100% (rounding tolerance 1pt),6
+Uphold rate reported but no closed volume,0
+Firm reported in a release more than once (merged in fact table),11
+Firm keys whose display name differs across releases (case/spacing),6

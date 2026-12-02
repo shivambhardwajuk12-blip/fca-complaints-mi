@@ -1,0 +1,473 @@
+{
+    "name":  "SemanticModel",
+    "compatibilityLevel":  1567,
+    "model":  {
+                  "culture":  "en-GB",
+                  "defaultPowerBIDataSourceVersion":  "powerBI_V3",
+                  "sourceQueryCulture":  "en-GB",
+                  "dataAccessOptions":  {
+                                            "legacyRedirects":  true,
+                                            "returnErrorValuesAsNull":  true
+                                        },
+                  "tables":  [
+                                 {
+                                     "name":  "fact_complaints",
+                                     "columns":  [
+                                                     {
+                                                         "name":  "release",
+                                                         "dataType":  "string",
+                                                         "sourceColumn":  "release",
+                                                         "summarizeBy":  "none",
+                                                         "isHidden":  true
+                                                     },
+                                                     {
+                                                         "name":  "firm_key",
+                                                         "dataType":  "string",
+                                                         "sourceColumn":  "firm_key",
+                                                         "summarizeBy":  "none",
+                                                         "isHidden":  true
+                                                     },
+                                                     {
+                                                         "name":  "product",
+                                                         "dataType":  "string",
+                                                         "sourceColumn":  "product",
+                                                         "summarizeBy":  "none",
+                                                         "isHidden":  true
+                                                     },
+                                                     {
+                                                         "name":  "opened",
+                                                         "dataType":  "double",
+                                                         "sourceColumn":  "opened",
+                                                         "summarizeBy":  "none",
+                                                         "formatString":  "#,0"
+                                                     },
+                                                     {
+                                                         "name":  "closed",
+                                                         "dataType":  "double",
+                                                         "sourceColumn":  "closed",
+                                                         "summarizeBy":  "none",
+                                                         "formatString":  "#,0"
+                                                     },
+                                                     {
+                                                         "name":  "pct_within_3d",
+                                                         "dataType":  "double",
+                                                         "sourceColumn":  "pct_within_3d",
+                                                         "summarizeBy":  "none",
+                                                         "formatString":  "0.0%"
+                                                     },
+                                                     {
+                                                         "name":  "pct_3d_to_8w",
+                                                         "dataType":  "double",
+                                                         "sourceColumn":  "pct_3d_to_8w",
+                                                         "summarizeBy":  "none",
+                                                         "formatString":  "0.0%"
+                                                     },
+                                                     {
+                                                         "name":  "pct_upheld",
+                                                         "dataType":  "double",
+                                                         "sourceColumn":  "pct_upheld",
+                                                         "summarizeBy":  "none",
+                                                         "formatString":  "0.0%"
+                                                     },
+                                                     {
+                                                         "name":  "is_joint_report",
+                                                         "dataType":  "boolean",
+                                                         "sourceColumn":  "is_joint_report",
+                                                         "summarizeBy":  "none"
+                                                     },
+                                                     {
+                                                         "name":  "pct_within_8w",
+                                                         "dataType":  "double",
+                                                         "sourceColumn":  "pct_within_8w",
+                                                         "summarizeBy":  "none",
+                                                         "formatString":  "0.0%"
+                                                     },
+                                                     {
+                                                         "name":  "upheld_est",
+                                                         "dataType":  "double",
+                                                         "sourceColumn":  "upheld_est",
+                                                         "summarizeBy":  "none"
+                                                     },
+                                                     {
+                                                         "name":  "closed_within_8w_est",
+                                                         "dataType":  "double",
+                                                         "sourceColumn":  "closed_within_8w_est",
+                                                         "summarizeBy":  "none"
+                                                     },
+                                                     {
+                                                         "name":  "release_start",
+                                                         "dataType":  "dateTime",
+                                                         "sourceColumn":  "release_start",
+                                                         "summarizeBy":  "none",
+                                                         "isHidden":  true
+                                                     }
+                                                 ],
+                                     "partitions":  [
+                                                        {
+                                                            "name":  "fact_complaints",
+                                                            "mode":  "import",
+                                                            "source":  {
+                                                                           "type":  "m",
+                                                                           "expression":  [
+                                                                                              "let",
+                                                                                              "    Source = Csv.Document(File.Contents(DataFolder \u0026 \"fact_complaints.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                                                                                              "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                                                                                              "    Typed = Table.TransformColumnTypes(Promoted, {{\"release\", type text}, {\"firm_key\", type text}, {\"product\", type text}, {\"opened\", type number}, {\"closed\", type number}, {\"pct_within_3d\", type number}, {\"pct_3d_to_8w\", type number}, {\"pct_upheld\", type number}, {\"is_joint_report\", type logical}, {\"pct_within_8w\", type number}, {\"upheld_est\", type number}, {\"closed_within_8w_est\", type number}, {\"release_start\", type date}}, \"en-US\")",
+                                                                                              "in",
+                                                                                              "    Typed"
+                                                                                          ]
+                                                                       }
+                                                        }
+                                                    ],
+                                     "measures":  [
+                                                      {
+                                                          "name":  "Opened",
+                                                          "expression":  "SUM(fact_complaints[opened])",
+                                                          "formatString":  "#,0",
+                                                          "displayFolder":  "Volumes"
+                                                      },
+                                                      {
+                                                          "name":  "Closed",
+                                                          "expression":  "SUM(fact_complaints[closed])",
+                                                          "formatString":  "#,0",
+                                                          "displayFolder":  "Volumes"
+                                                      },
+                                                      {
+                                                          "name":  "Upheld (est.)",
+                                                          "expression":  "SUM(fact_complaints[upheld_est])",
+                                                          "formatString":  "#,0",
+                                                          "displayFolder":  "Volumes"
+                                                      },
+                                                      {
+                                                          "name":  "Firms reporting",
+                                                          "expression":  "DISTINCTCOUNT(fact_complaints[firm_key])",
+                                                          "formatString":  "#,0",
+                                                          "displayFolder":  "Volumes"
+                                                      },
+                                                      {
+                                                          "name":  "Uphold rate",
+                                                          "expression":  "DIVIDE([Upheld (est.)], CALCULATE([Closed], FILTER(fact_complaints, NOT ISBLANK(fact_complaints[pct_upheld]))))",
+                                                          "formatString":  "0.0%",
+                                                          "displayFolder":  "Rates"
+                                                      },
+                                                      {
+                                                          "name":  "Closed within 8 weeks %",
+                                                          "expression":  "DIVIDE(SUM(fact_complaints[closed_within_8w_est]), CALCULATE([Closed], FILTER(fact_complaints, NOT ISBLANK(fact_complaints[pct_within_3d]) || NOT ISBLANK(fact_complaints[pct_3d_to_8w]))))",
+                                                          "formatString":  "0.0%",
+                                                          "displayFolder":  "Rates"
+                                                      },
+                                                      {
+                                                          "name":  "Opened (previous half)",
+                                                          "expression":  "VAR i = MAX(dim_release[release_index]) RETURN CALCULATE([Opened], REMOVEFILTERS(dim_release), dim_release[release_index] = i - 1)",
+                                                          "formatString":  "#,0",
+                                                          "displayFolder":  "Trend"
+                                                      },
+                                                      {
+                                                          "name":  "Opened (same half last year)",
+                                                          "expression":  "VAR i = MAX(dim_release[release_index]) RETURN CALCULATE([Opened], REMOVEFILTERS(dim_release), dim_release[release_index] = i - 2)",
+                                                          "formatString":  "#,0",
+                                                          "displayFolder":  "Trend"
+                                                      },
+                                                      {
+                                                          "name":  "Opened change vs last year %",
+                                                          "expression":  "DIVIDE([Opened] - [Opened (same half last year)], [Opened (same half last year)])",
+                                                          "formatString":  "+0.0%;-0.0%;0.0%",
+                                                          "displayFolder":  "Trend"
+                                                      },
+                                                      {
+                                                          "name":  "Uphold rate (same half last year)",
+                                                          "expression":  "VAR i = MAX(dim_release[release_index]) RETURN CALCULATE([Uphold rate], REMOVEFILTERS(dim_release), dim_release[release_index] = i - 2)",
+                                                          "formatString":  "0.0%",
+                                                          "displayFolder":  "Trend"
+                                                      },
+                                                      {
+                                                          "name":  "Uphold rate change (pts)",
+                                                          "expression":  "([Uphold rate] - [Uphold rate (same half last year)]) * 100",
+                                                          "formatString":  "+0.0\" pts\";-0.0\" pts\"",
+                                                          "displayFolder":  "Trend"
+                                                      },
+                                                      {
+                                                          "name":  "Latest release",
+                                                          "expression":  "CALCULATE(MAX(dim_release[release]), dim_release[release_index] = MAX(dim_release[release_index]))",
+                                                          "formatString":  "",
+                                                          "displayFolder":  "Labels"
+                                                      }
+                                                  ]
+                                 },
+                                 {
+                                     "name":  "dim_release",
+                                     "columns":  [
+                                                     {
+                                                         "name":  "release",
+                                                         "dataType":  "string",
+                                                         "sourceColumn":  "release",
+                                                         "summarizeBy":  "none"
+                                                     },
+                                                     {
+                                                         "name":  "release_start",
+                                                         "dataType":  "dateTime",
+                                                         "sourceColumn":  "release_start",
+                                                         "summarizeBy":  "none"
+                                                     },
+                                                     {
+                                                         "name":  "release_year",
+                                                         "dataType":  "int64",
+                                                         "sourceColumn":  "release_year",
+                                                         "summarizeBy":  "none"
+                                                     },
+                                                     {
+                                                         "name":  "half",
+                                                         "dataType":  "string",
+                                                         "sourceColumn":  "half",
+                                                         "summarizeBy":  "none"
+                                                     },
+                                                     {
+                                                         "name":  "release_index",
+                                                         "dataType":  "int64",
+                                                         "sourceColumn":  "release_index",
+                                                         "summarizeBy":  "none"
+                                                     }
+                                                 ],
+                                     "partitions":  [
+                                                        {
+                                                            "name":  "dim_release",
+                                                            "mode":  "import",
+                                                            "source":  {
+                                                                           "type":  "m",
+                                                                           "expression":  [
+                                                                                              "let",
+                                                                                              "    Source = Csv.Document(File.Contents(DataFolder \u0026 \"dim_release.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                                                                                              "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                                                                                              "    Typed = Table.TransformColumnTypes(Promoted, {{\"release\", type text}, {\"release_start\", type date}, {\"release_year\", Int64.Type}, {\"half\", type text}, {\"release_index\", Int64.Type}}, \"en-US\")",
+                                                                                              "in",
+                                                                                              "    Typed"
+                                                                                          ]
+                                                                       }
+                                                        }
+                                                    ],
+                                     "measures":  [
+
+                                                  ]
+                                 },
+                                 {
+                                     "name":  "dim_firm",
+                                     "columns":  [
+                                                     {
+                                                         "name":  "firm_key",
+                                                         "dataType":  "string",
+                                                         "sourceColumn":  "firm_key",
+                                                         "summarizeBy":  "none",
+                                                         "isHidden":  true
+                                                     },
+                                                     {
+                                                         "name":  "firm_name",
+                                                         "dataType":  "string",
+                                                         "sourceColumn":  "firm_name",
+                                                         "summarizeBy":  "none"
+                                                     },
+                                                     {
+                                                         "name":  "firm_group",
+                                                         "dataType":  "string",
+                                                         "sourceColumn":  "firm_group",
+                                                         "summarizeBy":  "none"
+                                                     }
+                                                 ],
+                                     "partitions":  [
+                                                        {
+                                                            "name":  "dim_firm",
+                                                            "mode":  "import",
+                                                            "source":  {
+                                                                           "type":  "m",
+                                                                           "expression":  [
+                                                                                              "let",
+                                                                                              "    Source = Csv.Document(File.Contents(DataFolder \u0026 \"dim_firm.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                                                                                              "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                                                                                              "    Typed = Table.TransformColumnTypes(Promoted, {{\"firm_key\", type text}, {\"firm_name\", type text}, {\"firm_group\", type text}}, \"en-US\")",
+                                                                                              "in",
+                                                                                              "    Typed"
+                                                                                          ]
+                                                                       }
+                                                        }
+                                                    ],
+                                     "measures":  [
+
+                                                  ]
+                                 },
+                                 {
+                                     "name":  "dim_product",
+                                     "columns":  [
+                                                     {
+                                                         "name":  "product",
+                                                         "dataType":  "string",
+                                                         "sourceColumn":  "product",
+                                                         "summarizeBy":  "none"
+                                                     },
+                                                     {
+                                                         "name":  "product_label",
+                                                         "dataType":  "string",
+                                                         "sourceColumn":  "product_label",
+                                                         "summarizeBy":  "none"
+                                                     },
+                                                     {
+                                                         "name":  "sort_order",
+                                                         "dataType":  "int64",
+                                                         "sourceColumn":  "sort_order",
+                                                         "summarizeBy":  "none",
+                                                         "isHidden":  true
+                                                     }
+                                                 ],
+                                     "partitions":  [
+                                                        {
+                                                            "name":  "dim_product",
+                                                            "mode":  "import",
+                                                            "source":  {
+                                                                           "type":  "m",
+                                                                           "expression":  [
+                                                                                              "let",
+                                                                                              "    Source = Csv.Document(File.Contents(DataFolder \u0026 \"dim_product.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                                                                                              "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                                                                                              "    Typed = Table.TransformColumnTypes(Promoted, {{\"product\", type text}, {\"product_label\", type text}, {\"sort_order\", Int64.Type}}, \"en-US\")",
+                                                                                              "in",
+                                                                                              "    Typed"
+                                                                                          ]
+                                                                       }
+                                                        }
+                                                    ],
+                                     "measures":  [
+
+                                                  ]
+                                 },
+                                 {
+                                     "name":  "persistent_outliers",
+                                     "columns":  [
+                                                     {
+                                                         "name":  "firm_name",
+                                                         "dataType":  "string",
+                                                         "sourceColumn":  "firm_name",
+                                                         "summarizeBy":  "none"
+                                                     },
+                                                     {
+                                                         "name":  "product",
+                                                         "dataType":  "string",
+                                                         "sourceColumn":  "product",
+                                                         "summarizeBy":  "none"
+                                                     },
+                                                     {
+                                                         "name":  "releases_reported",
+                                                         "dataType":  "int64",
+                                                         "sourceColumn":  "releases_reported",
+                                                         "summarizeBy":  "none"
+                                                     },
+                                                     {
+                                                         "name":  "releases_in_worst_quartile",
+                                                         "dataType":  "int64",
+                                                         "sourceColumn":  "releases_in_worst_quartile",
+                                                         "summarizeBy":  "none"
+                                                     },
+                                                     {
+                                                         "name":  "avg_uphold_rate",
+                                                         "dataType":  "double",
+                                                         "sourceColumn":  "avg_uphold_rate",
+                                                         "summarizeBy":  "none",
+                                                         "formatString":  "0.0%"
+                                                     }
+                                                 ],
+                                     "partitions":  [
+                                                        {
+                                                            "name":  "persistent_outliers",
+                                                            "mode":  "import",
+                                                            "source":  {
+                                                                           "type":  "m",
+                                                                           "expression":  [
+                                                                                              "let",
+                                                                                              "    Source = Csv.Document(File.Contents(DataFolder \u0026 \"persistent_outliers.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                                                                                              "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                                                                                              "    Typed = Table.TransformColumnTypes(Promoted, {{\"firm_name\", type text}, {\"product\", type text}, {\"releases_reported\", Int64.Type}, {\"releases_in_worst_quartile\", Int64.Type}, {\"avg_uphold_rate\", type number}}, \"en-US\")",
+                                                                                              "in",
+                                                                                              "    Typed"
+                                                                                          ]
+                                                                       }
+                                                        }
+                                                    ],
+                                     "measures":  [
+
+                                                  ]
+                                 },
+                                 {
+                                     "name":  "dq_results",
+                                     "columns":  [
+                                                     {
+                                                         "name":  "check_name",
+                                                         "dataType":  "string",
+                                                         "sourceColumn":  "check_name",
+                                                         "summarizeBy":  "none"
+                                                     },
+                                                     {
+                                                         "name":  "failures",
+                                                         "dataType":  "int64",
+                                                         "sourceColumn":  "failures",
+                                                         "summarizeBy":  "none"
+                                                     }
+                                                 ],
+                                     "partitions":  [
+                                                        {
+                                                            "name":  "dq_results",
+                                                            "mode":  "import",
+                                                            "source":  {
+                                                                           "type":  "m",
+                                                                           "expression":  [
+                                                                                              "let",
+                                                                                              "    Source = Csv.Document(File.Contents(DataFolder \u0026 \"dq_results.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                                                                                              "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                                                                                              "    Typed = Table.TransformColumnTypes(Promoted, {{\"check_name\", type text}, {\"failures\", Int64.Type}}, \"en-US\")",
+                                                                                              "in",
+                                                                                              "    Typed"
+                                                                                          ]
+                                                                       }
+                                                        }
+                                                    ],
+                                     "measures":  [
+
+                                                  ]
+                                 }
+                             ],
+                  "relationships":  [
+                                        {
+                                            "name":  "cfd4782c-2f38-4e0e-8c4b-e026ccea5f10",
+                                            "fromTable":  "fact_complaints",
+                                            "fromColumn":  "release",
+                                            "toTable":  "dim_release",
+                                            "toColumn":  "release"
+                                        },
+                                        {
+                                            "name":  "f1420a34-cf06-45d8-af53-1feac64398e8",
+                                            "fromTable":  "fact_complaints",
+                                            "fromColumn":  "firm_key",
+                                            "toTable":  "dim_firm",
+                                            "toColumn":  "firm_key"
+                                        },
+                                        {
+                                            "name":  "5e6d69ba-ad49-4a07-a4b2-f5a5079d0314",
+                                            "fromTable":  "fact_complaints",
+                                            "fromColumn":  "product",
+                                            "toTable":  "dim_product",
+                                            "toColumn":  "product"
+                                        }
+                                    ],
+                  "expressions":  [
+                                      {
+                                          "name":  "DataFolder",
+                                          "kind":  "m",
+                                          "expression":  [
+                                                             "\"C:\\Users\\mohin\\OneDrive\\Documents\\Shivam\\Data-Analyst-Portfolio\\01-fca-complaints-mi\\data\\processed\\\" meta [IsParameterQuery = true, Type = \"Text\", IsParameterQueryRequired = true]"
+                                                         ]
+                                      }
+                                  ],
+                  "annotations":  [
+                                      {
+                                          "name":  "PBI_QueryOrder",
+                                          "value":  "[\"DataFolder\",\"fact_complaints\",\"dim_release\",\"dim_firm\",\"dim_product\",\"persistent_outliers\",\"dq_results\"]"
+                                      }
+                                  ]
+              }
+}
